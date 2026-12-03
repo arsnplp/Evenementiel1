@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOUS-SOL | Showcases rap, open mics et DJ sets</title>
+<meta name="description" content="SOUS-SOL organise des showcases rap, des open mics et des DJ sets. Regarde les prochaines dates, découvre les artistes et inscris-toi sur la liste.">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23C6FF00'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="site-head" id="head">
+  <a class="logo" href="#top" aria-label="SOUS-SOL, retour en haut">SOUS-SOL<sup>®</sup></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#events">Dates</a>
+    <a href="#artistes">Artistes</a>
+    <a href="#histoire">Histoire</a>
+    <a href="#galerie">Galerie</a>
+    <a href="espace-pro/">Espace Pro</a>
+  </nav>
+  <a class="btn btn--acid btn--sm head-cta" href="#inscription">Je m'inscris <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu mobile">
+    <a href="#events">Dates</a>
+    <a href="#artistes">Artistes</a>
+    <a href="#histoire">Histoire</a>
+    <a href="#galerie">Galerie</a>
+    <a href="espace-pro/">Espace Pro</a>
+    <a href="#inscription" class="menu-acid">Je m'inscris</a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO : séquence d'images pilotée par le scroll ============ -->
+<section class="hero" id="top" aria-label="Entrée">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="hero-intro">
+    <p class="mono hero-kicker">[ Showcases rap / Open mics / DJ sets ]</p>
+    <h1 class="hero-title">
+      <span class="mask"><span>Monte</span></span>
+      <span class="mask"><span>le son</span></span>
+    </h1>
+  </div>
+
+  <div class="hero-end">
+    <p class="hero-end-title">T'es arrivé.</p>
+    <p class="hero-end-text">Ici le rap se vit debout, collé à la scène. Regarde les prochaines dates et mets ton nom sur la liste.</p>
+    <a class="btn btn--acid" href="#events">Voir les dates <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+  </div>
+
+  <div class="hero-hud mono" aria-hidden="true">
+    <span class="hud-chapter">[ 01 ] L'escalier</span>
+    <span class="hud-bar"><i></i></span>
+    <span class="hud-frame">001 / 169</span>
+  </div>
+  <p class="hero-cue mono"><span>Scrolle pour entrer</span><i aria-hidden="true"></i></p>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee marquee--light" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Rap</span><i></i><span>Live</span><i></i><span>Open mic</span><i></i><span>DJ sets</span><i></i><span>Culture</span><i></i>
+    <span>Rap</span><i></i><span>Live</span><i></i><span>Open mic</span><i></i><span>DJ sets</span><i></i><span>Culture</span><i></i>
+  </div>
+</div>
+
+<!-- ============ PROCHAINES DATES ============ -->
+<section class="events sec sec--light" id="events">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 reveal"><span class="mask"><span>Prochaines</span></span><span class="mask"><span>dates</span></span></h2>
+      <p class="sec-lede">Choisis ta soirée et inscris-toi. L'entrée se fait sur liste, alors ne traîne pas.</p>
+    </div>
+
+    <div class="events-grid">
+      <a class="feature" href="#inscription" data-event="Open Mic Vol. 07">
+        <div class="feature-img"><img src="assets/img/still-4.webp" alt="La scène vue depuis les platines, face à la fosse" loading="lazy" width="1120" height="1400"></div>
+        <div class="feature-body">
+          <p class="mono feature-tag">À l'affiche</p>
+          <h3 class="h3">Open Mic<br>Vol. 07</h3>
+          <p class="mono">SAM 12.12.26 / 20H00 / Paris 19e</p>
+          <p>Seize mesures, un micro, une salle qui t'écoute. Tu rappes ou tu regardes, dans les deux cas tu t'inscris.</p>
+          <span class="btn btn--dark">Je m'inscris <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></span>
+        </div>
+      </a>
+
+      <ol class="event-list">
+        <li>
+          <a class="event-row" href="#inscription" data-event="Open Mic Vol. 07">
+            <time class="mono" datetime="2026-12-12">12.12.26</time>
+            <span class="event-name">Open Mic Vol. 07</span>
+            <span class="mono event-place">Le Hangar, Paris 19e</span>
+            <span class="mono event-state">Liste ouverte</span>
+            <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="event-row" href="#inscription" data-event="Nuit Boom Bap">
+            <time class="mono" datetime="2026-12-19">19.12.26</time>
+            <span class="event-name">Nuit Boom Bap</span>
+            <span class="mono event-place">Halle 93, Pantin</span>
+            <span class="mono event-state">Liste ouverte</span>
+            <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="event-row" href="#inscription" data-event="Showcase Nouvelle Scène">
+            <time class="mono" datetime="2027-01-16">16.01.27</time>
+            <span class="event-name">Showcase Nouvelle Scène</span>
+            <span class="mono event-place">La Fabrique, Saint-Denis</span>
+            <span class="mono event-state">Liste ouverte</span>
+            <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="event-row" href="#inscription" data-event="DJ Battle">
+            <time class="mono" datetime="2027-02-06">06.02.27</time>
+            <span class="event-name">DJ Battle</span>
+            <span class="mono event-place">Le Hangar, Paris 19e</span>
+            <span class="mono event-state">Bientôt</span>
+            <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="event-row" href="#inscription" data-event="Open Mic Vol. 08">
+            <time class="mono" datetime="2027-03-13">13.03.27</time>
+            <span class="event-name">Open Mic Vol. 08</span>
+            <span class="mono event-place">Le Hangar, Paris 19e</span>
+            <span class="mono event-state">Bientôt</span>
+            <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARTISTES : liste au survol + panneau qui se révèle ============ -->
+<section class="roster sec" id="artistes">
+  <div class="wrap">
+    <div class="roster-head mono">
+      <h2>Les artistes</h2>
+      <p><span class="on-hover">Survole un nom</span><span class="on-touch">Touche un nom</span></p>
+    </div>
+
+    <div class="roster-grid">
+      <ul class="roster-list">
+        <li><button class="roster-row" type="button" data-i="0">
+          <span class="mono r-num">01</span><span class="r-name">Kayro</span><span class="mono r-role">Rap</span>
+          <span class="r-thumb"><img src="assets/img/live.webp" alt="" loading="lazy"></span>
+        </button></li>
+        <li><button class="roster-row" type="button" data-i="1">
+          <span class="mono r-num">02</span><span class="r-name">DJ Morse</span><span class="mono r-role">Platines</span>
+          <span class="r-thumb"><img src="assets/img/tilt.webp" alt="" loading="lazy"></span>
+        </button></li>
+        <li><button class="roster-row" type="button" data-i="2">
+          <span class="mono r-num">03</span><span class="r-name">Obskur</span><span class="mono r-role">Rap</span>
+          <span class="r-thumb"><img src="assets/img/street.webp" alt="" loading="lazy"></span>
+        </button></li>
+        <li><button class="roster-row" type="button" data-i="3">
+          <span class="mono r-num">04</span><span class="r-name">Samo 33T</span><span class="mono r-role">Beatmaker</span>
+          <span class="r-thumb"><img src="assets/img/dj.webp" alt="" loading="lazy"></span>
+        </button></li>
+        <li><button class="roster-row" type="button" data-i="4">
+          <span class="mono r-num">05</span><span class="r-name">Le Neuf</span><span class="mono r-role">Rap</span>
+          <span class="r-thumb"><img src="assets/img/backstage.webp" alt="" loading="lazy"></span>
+        </button></li>
+      </ul>
+
+      <div class="roster-panel" aria-hidden="true">
+        <figure class="rp in"><img src="assets/img/live.webp" alt="" loading="lazy"><figcaption>Kayro</figcaption></figure>
+        <figure class="rp"><img src="assets/img/tilt.webp" alt="" loading="lazy"><figcaption>DJ Morse</figcaption></figure>
+        <figure class="rp"><img src="assets/img/street.webp" alt="" loading="lazy"><figcaption>Obskur</figcaption></figure>
+        <figure class="rp"><img src="assets/img/dj.webp" alt="" loading="lazy"><figcaption>Samo 33T</figcaption></figure>
+        <figure class="rp"><img src="assets/img/backstage.webp" alt="" loading="lazy"><figcaption>Le Neuf</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTOIRE DU RAP : défilement horizontal épinglé ============ -->
+<section class="eras" id="histoire" aria-labelledby="eras-h">
+  <h2 class="sr-only" id="eras-h">Une courte histoire du rap</h2>
+  <div class="eras-track">
+
+    <article class="era-panel era-intro" data-theme="dark">
+      <div class="era-copy">
+        <p class="mono era-meta"><span>Histoire</span><span>1973 → aujourd'hui</span></p>
+        <h3 class="era-big">Le rap<br>en six<br>dates</h3>
+        <p class="era-note">Avant de descendre dans la fosse, regarde d'où ça vient. Continue de scroller, ça défile tout seul.</p>
+      </div>
+      <div class="era-cover"><img src="assets/img/collage.webp" alt="" loading="lazy"></div>
+    </article>
+
+    <article class="era-panel" data-theme="mid">
+      <div class="era-copy">
+        <p class="mono era-meta"><span>01 / 06</span><span>Bronx, New York</span></p>
+        <p class="era-year">1973</p>
+        <h3 class="era-title">Tout part d'une fête</h3>
+        <p class="era-note">Le 11 août, au 1520 Sedgwick Avenue, DJ Kool Herc isole les breaks de ses disques pour faire durer la danse. Le hip-hop vient de naître.</p>
+      </div>
+      <div class="era-cover"><img src="assets/img/p-break.webp" alt="Un breakdancer en pleine figure dans la rue, entouré de spectateurs" loading="lazy"></div>
+    </article>
+
+    <article class="era-panel" data-theme="light">
+      <div class="era-copy">
+        <p class="mono era-meta"><span>02 / 06</span><span>États-Unis</span></p>
+        <p class="era-year">1979</p>
+        <h3 class="era-title">Le rap sort du quartier</h3>
+        <p class="era-note">Avec « Rapper's Delight », le Sugarhill Gang signe le premier tube rap. La radio découvre ce que le Bronx connaît déjà par cœur.</p>
+      </div>
+      <div class="era-cover"><img src="assets/img/p-boombox.webp" alt="Une personne porte un boombox devant une porte taguée" loading="lazy"></div>
+    </article>
+
+    <article class="era-panel" data-theme="dark">
+      <div class="era-copy">
+        <p class="mono era-meta"><span>03 / 06</span><span>France</span></p>
+        <p class="era-year">1984</p>
+        <h3 class="era-title">Ça passe à la télé</h3>
+        <p class="era-note">Sidney présente « H.I.P. H.O.P. » sur TF1, une des toutes premières émissions au monde consacrées à cette culture. Toute une génération se met à danser.</p>
+      </div>
+      <div class="era-cover"><img src="assets/img/p-handstand.webp" alt="Un danseur en équilibre sur les mains sous les projecteurs" loading="lazy"></div>
+    </article>
+
+    <article class="era-panel" data-theme="mid">
+      <div class="era-copy">
+        <p class="mono era-meta"><span>04 / 06</span><span>France</span></p>
+        <p class="era-year">1990</p>
+        <h3 class="era-title">Le rap français prend le micro</h3>
+        <p class="era-note">La compilation « Rapattitude » sort. NTM, IAM et MC Solaar arrivent juste derrière. Le rap se rappe désormais en français.</p>
+      </div>
+      <div class="era-cover"><img src="assets/img/p-mic.webp" alt="Un rappeur en t-shirt blanc au micro" loading="lazy"></div>
+    </article>
+
+    <article class="era-panel" data-theme="light">
+      <div class="era-copy">
+        <p class="mono era-meta"><span>05 / 06</span><span>Partout</span></p>
+        <p class="era-year">2010</p>
+        <h3 class="era-title">Le streaming change tout</h3>
+        <p class="era-note">Trap, drill, cloud : les styles se multiplient et les morceaux sortent sans attendre personne. En France, le rap devient la musique la plus écoutée.</p>
+      </div>
+      <div class="era-cover"><img src="assets/img/p-casque.webp" alt="Un homme de profil avec un casque audio" loading="lazy"></div>
+    </article>
+
+    <article class="era-panel" data-theme="acid">
+      <div class="era-copy">
+        <p class="mono era-meta"><span>06 / 06</span><span>Ici</span></p>
+        <p class="era-year era-year--word">Ce soir</p>
+        <h3 class="era-title">La suite, tu l'écris dans la fosse</h3>
+        <p class="era-note">Cinquante ans plus tard, la recette n'a pas bougé : un DJ, un micro, du monde devant.</p>
+        <a class="btn btn--dark" href="#inscription">Je m'inscris <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+      </div>
+      <div class="era-cover"><img src="assets/img/p-portrait.webp" alt="Portrait d'un homme en casquette et sweat à capuche" loading="lazy"></div>
+    </article>
+
+  </div>
+  <div class="eras-hud mono" aria-hidden="true">
+    <span class="eras-now">00</span><span>/ 06</span>
+    <span class="eras-bar"><i></i></span>
+  </div>
+</section>
+
+<!-- ============ MANIFESTE ============ -->
+<section class="manifesto sec" id="manifeste">
+  <div class="wrap">
+    <p class="mono manifesto-tag">[ Manifeste ]</p>
+    <p class="manifesto-text" data-words>Ici, pas de carré VIP. Pas de dress code. Juste des basses, des micros ouverts et des gens qui connaissent les paroles.</p>
+    <ul class="manifesto-rules">
+      <li><span class="mono">Règle 01</span><p>Tu viens comme t'es. Personne ne te recale pour tes baskets.</p></li>
+      <li><span class="mono">Règle 02</span><p>Le micro tourne. Si t'as un texte, t'as ta place sur scène.</p></li>
+      <li><span class="mono">Règle 03</span><p>Tu respectes la fosse, les artistes et le voisin de devant.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ GALERIE : scène épinglée, carte centrale + typo en contour ============ -->
+<section class="stage" id="galerie" aria-labelledby="stage-h">
+  <div class="stage-in">
+    <p class="mono stage-chapter"><span class="acid">Galerie</span> Les soirées passées</p>
+    <div class="stage-ghost" aria-hidden="true"><span></span></div>
+
+    <div class="stage-card" aria-hidden="true"></div>
+
+    <div class="stage-info">
+      <p class="mono stage-count"><span class="stage-cur">01</span> / 05</p>
+      <h2 class="stage-title" id="stage-h"><span class="sr-only">Les soirées passées</span></h2>
+      <p class="mono stage-meta"></p>
+    </div>
+
+    <ol class="stage-index mono">
+      <li data-title="Open Mic Vol. 06" data-meta="14.11.26 / Le Hangar, Paris 19e"><img src="assets/img/still-5.webp" alt="La fosse pendant l'Open Mic Vol. 06" loading="lazy"><span>14.11.26</span> Open Mic Vol. 06</li>
+      <li data-title="Nuit Boom Bap" data-meta="17.10.26 / Halle 93, Pantin"><img src="assets/img/faces.webp" alt="La foule vue du dessus pendant la Nuit Boom Bap" loading="lazy"><span>17.10.26</span> Nuit Boom Bap</li>
+      <li data-title="Warehouse Session" data-meta="19.09.26 / Le Hangar, Paris 19e"><img src="assets/img/archi.webp" alt="Le hangar vide avant l'ouverture des portes" loading="lazy"><span>19.09.26</span> Warehouse Session</li>
+      <li data-title="Showcase d'été" data-meta="04.07.26 / La Fabrique, Saint-Denis"><img src="assets/img/poster.webp" alt="La scène vue du fond de la salle" loading="lazy"><span>04.07.26</span> Showcase d'été</li>
+      <li data-title="DJ Battle" data-meta="23.05.26 / Le Hangar, Paris 19e"><img src="assets/img/still-6.webp" alt="La salle en plein mouvement pendant la DJ Battle" loading="lazy"><span>23.05.26</span> DJ Battle</li>
+    </ol>
+
+    <div class="stage-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- ============ BANDEAU ============ -->
+<a class="marquee marquee--acid" href="#inscription" aria-label="Je m'inscris">
+  <div class="marquee-track" aria-hidden="true">
+    <span>Inscris-toi</span><i></i><span>Places limitées</span><i></i><span>Entrée sur liste</span><i></i>
+    <span>Inscris-toi</span><i></i><span>Places limitées</span><i></i><span>Entrée sur liste</span><i></i>
+    <span>Inscris-toi</span><i></i><span>Places limitées</span><i></i><span>Entrée sur liste</span><i></i>
+    <span>Inscris-toi</span><i></i><span>Places limitées</span><i></i><span>Entrée sur liste</span><i></i>
+  </div>
+</a>
+
+<!-- ============ INSCRIPTION ============ -->
+<section class="signup sec sec--light" id="inscription">
+  <div class="wrap signup-grid">
+    <div class="signup-copy">
+      <h2 class="h2 reveal"><span class="mask"><span>Mets ton nom</span></span><span class="mask"><span>sur la liste</span></span></h2>
+      <p class="sec-lede">Remplis le formulaire, tu reçois ta confirmation par mail. À la porte, tu donnes ton prénom et tu rentres.</p>
+      <ul class="signup-facts mono">
+        <li><span>Entrée</span><span>Sur inscription</span></li>
+        <li><span>Portes</span><span>20H00</span></li>
+        <li><span>Âge</span><span>18 ans et plus</span></li>
+      </ul>
+    </div>
+
+    <form class="form" id="form" novalidate>
+      <div class="field">
+        <label for="f-name">Ton prénom</label>
+        <input id="f-name" name="prenom" type="text" autocomplete="given-name" required>
+      </div>
+      <div class="field">
+        <label for="f-mail">Ton mail</label>
+        <input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" required>
+      </div>
+      <div class="field">
+        <label for="f-event">La soirée</label>
+        <select id="f-event" name="soiree" required>
+          <option>Open Mic Vol. 07</option>
+          <option>Nuit Boom Bap</option>
+          <option>Showcase Nouvelle Scène</option>
+          <option>DJ Battle</option>
+          <option>Open Mic Vol. 08</option>
+        </select>
+      </div>
+      <div class="field field--check">
+        <input id="f-mic" name="micro" type="checkbox">
+        <label for="f-mic">Je veux passer au micro</label>
+      </div>
+      <button class="btn btn--acid btn--full" type="submit">Je réserve ma place <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></button>
+      <p class="form-status mono" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <ul class="socials">
+      <li><a href="#" rel="noopener">Instagram <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+      <li><a href="#" rel="noopener">TikTok <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+      <li><a href="#" rel="noopener">YouTube <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a></li>
+    </ul>
+    <p class="foot-word" aria-hidden="true">SOUS-SOL</p>
+    <div class="foot-bar mono">
+      <span>© 2026 SOUS-SOL</span>
+      <span>Rap / Live / Culture</span>
+      <a href="#top">Retour en haut ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
