@@ -1,4 +1,4 @@
-# SOUS-SOL : site événementiel rap
+# RILIZ : site événementiel rap
 
 Site statique (HTML / CSS / JS), sans build. Ouvre-le avec un petit serveur local :
 

@@ -1,4 +1,4 @@
-/* SOUS-SOL : interactions et animations pilotées par le scroll
+/* RILIZ : interactions et animations pilotées par le scroll
    GSAP + ScrollTrigger + Lenis (dossier /vendor) */
 (() => {
   'use strict';

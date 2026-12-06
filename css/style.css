@@ -1,5 +1,5 @@
 /* =========================================================
-   SOUS-SOL : brutalisme éditorial, noir / blanc cassé / vert acide
+   RILIZ : brutalisme éditorial, noir / blanc cassé / vert acide
    ========================================================= */
 
 @font-face{font-family:"Anton";src:url("../fonts/anton-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -288,7 +288,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .socials a{padding-right:var(--gap)}
 .socials a:hover{color:var(--acid)}
 .socials .arr{width:.6em;height:.6em}
-.foot-word{font:400 25.5vw/.8 var(--f-display);letter-spacing:-.03em;text-align:center;white-space:nowrap;margin:clamp(40px,6vw,96px) calc(-1*var(--pad)) 0;color:var(--bone)}
+.foot-word{font:400 38vw/.8 var(--f-display);letter-spacing:-.03em;text-align:center;white-space:nowrap;margin:clamp(40px,6vw,96px) calc(-1*var(--pad)) 0;color:var(--bone)}
 .foot-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 28px;border-top:1px solid var(--line);color:var(--grey);margin-top:clamp(16px,2vw,32px)}
 .foot-bar a{text-decoration:none;color:var(--bone)}
 .foot-bar a:hover{color:var(--acid)}
