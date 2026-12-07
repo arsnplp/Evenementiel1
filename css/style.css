@@ -97,7 +97,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .site-head.is-solid{background:var(--black);border-color:var(--line)}
 .site-head.is-hidden{transform:translateY(-100%)}
 .logo{font:400 26px/1 var(--f-display);letter-spacing:-.01em;text-decoration:none;justify-self:start}
-.logo sup{font:400 10px/1 var(--f-mono);vertical-align:top;margin-left:2px}
+.logo{display:block}
+.logo img{display:block;height:54px;width:auto}
 .nav{display:flex;gap:clamp(20px,2.6vw,40px)}
 .nav a{font:500 13px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:8px 0;position:relative}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--acid);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out)}
@@ -302,7 +303,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .nav{display:none}
   .menu-btn{display:block}
   .head-cta{display:none}
-  .logo{font-size:22px}
+  .logo img{height:46px}
 
   .hero-cue{writing-mode:horizontal-tb;right:auto;left:var(--pad);bottom:64px}
   .hero-cue i{display:none}
