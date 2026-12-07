@@ -227,14 +227,16 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .stage-chapter{position:absolute;left:var(--pad);top:calc(var(--head-h) + 20px);display:flex;gap:16px;z-index:3}
 .stage-ghost{position:absolute;left:0;top:50%;transform:translateY(-58%);white-space:nowrap;pointer-events:none;z-index:0}
 .stage-ghost span{display:inline-block;font:400 clamp(160px,30vw,460px)/.9 var(--f-display);letter-spacing:-.03em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(242,242,242,.42);will-change:transform}
-.stage-card{--cw:min(34vw,54svh);--cy:50%;position:absolute;left:calc(50% - var(--cw)/2);top:calc(var(--cy) - var(--cw)*.625);width:var(--cw);aspect-ratio:4/5;z-index:1;background:var(--black-2);box-shadow:0 0 0 1px var(--line);will-change:transform}
+.stage-card{--cw:min(34vw,38svh);--cy:50%;position:absolute;left:calc(50% - var(--cw)/2);top:calc(var(--cy) - var(--cw)*.8889);width:var(--cw);aspect-ratio:9/16;z-index:1;background:var(--black-2);box-shadow:0 0 0 1px var(--line);will-change:transform}
 .stage-card figure{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0 0)}
 .stage-card figure.in{clip-path:inset(0);transition:clip-path .8s var(--ease-io)}
 .stage-card figure.in.from-top{transition:clip-path .8s var(--ease-io)}
 .stage-card figure.from-top{clip-path:inset(0 0 100% 0)}
 .stage-card figure.in.from-top{clip-path:inset(0)}
-.stage-card img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.3s var(--ease-out)}
-.stage-card figure.in img{transform:none}
+.stage-card video{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.3s var(--ease-out)}
+.stage-card figure.in video{transform:none}
+.stage-sound{position:absolute;right:var(--pad);top:calc(var(--head-h) + 12px);z-index:3;padding:8px 12px;border:1px solid var(--line);background:transparent;color:var(--bone);cursor:pointer;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.stage-sound:hover,.stage-sound[aria-pressed="true"]{background:var(--acid);border-color:var(--acid);color:var(--black)}
 .stage-info{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(64px,9vh,96px);z-index:2;display:grid;gap:12px;pointer-events:none}
 .stage-count{color:var(--grey)}
 .stage-cur{color:var(--bone)}
@@ -245,7 +247,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .stage-meta{color:var(--bone)}
 .stage-index{position:absolute;right:var(--pad);bottom:clamp(64px,9vh,96px);z-index:2;display:grid;gap:10px;justify-items:end;color:var(--grey)}
 .stage-index li{display:flex;gap:14px;align-items:center;transition:color .3s}
-.stage-index li img{display:none}
+.stage-index li video{display:none}
 .stage-index li::after{content:"";width:8px;height:8px;background:var(--acid);transform:scale(0);transition:transform .3s var(--ease-out)}
 .stage-index li.on{color:var(--bone)}
 .stage-index li.on::after{transform:none}
@@ -254,10 +256,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 /* version sans animation : simple grille */
 .stage.static .stage-in{height:auto;min-height:0;overflow:visible;padding:var(--sec) var(--pad)}
 .stage.static .stage-chapter{position:static;margin-bottom:32px}
-.stage.static .stage-ghost,.stage.static .stage-card,.stage.static .stage-info,.stage.static .stage-bar{display:none}
+.stage.static .stage-ghost,.stage.static .stage-card,.stage.static .stage-sound,.stage.static .stage-info,.stage.static .stage-bar{display:none}
 .stage.static .stage-index{position:static;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--gap);justify-items:stretch;color:var(--bone)}
 .stage.static .stage-index li{display:grid;gap:8px}
-.stage.static .stage-index li img{display:block;aspect-ratio:4/5;object-fit:cover;width:100%}
+.stage.static .stage-index li video{display:block;aspect-ratio:9/16;object-fit:cover;width:100%;background:var(--black-2)}
 .stage.static .stage-index li::after{display:none}
 
 /* ================= INSCRIPTION ================= */
@@ -339,7 +341,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   .manifesto-rules{grid-template-columns:1fr}
   .manifesto-rules li,.manifesto-rules li:first-child{grid-column:1}
 
-  .stage-card{--cw:min(68vw,44svh);--cy:42%}
+  .stage-card{--cw:min(60vw,30svh);--cy:42%}
   .stage-ghost{top:42%}
   .stage-index{display:none}
   .stage-title{font-size:clamp(44px,13vw,88px)}

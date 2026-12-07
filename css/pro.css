@@ -66,6 +66,9 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--head-h)}
 /* ---------- 5. Méthode ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
 .steps li{border-top:1px solid var(--black);padding-top:20px;display:grid;gap:14px;align-content:start}
+.prep{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:clamp(48px,5.6vw,80px)}
+.prep .pro-img{aspect-ratio:4/5}
+.prep figcaption{grid-column:1/-1;margin-top:4px}
 .step-n{font:400 clamp(64px,7vw,104px)/.85 var(--f-display)}
 
 /* ---------- 6. Pourquoi ---------- */
@@ -114,6 +117,7 @@ html{scroll-behavior:smooth;scroll-padding-top:var(--head-h)}
   .pro-head{grid-template-columns:1fr}
   .pro-head>*{grid-column:1!important}
   .exp-grid,.work-grid,.steps{grid-template-columns:1fr}
+  .prep{grid-template-columns:repeat(2,1fr)}
   .who li{grid-template-columns:1fr}
   .who .pro-h3,.who p{grid-column:1}
   .why{grid-template-columns:1fr}

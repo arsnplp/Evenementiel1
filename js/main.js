@@ -333,9 +333,13 @@
 
     const figs = items.map((li) => {
       const fig = document.createElement('figure');
-      const img = $('img', li).cloneNode();
-      img.removeAttribute('loading');
-      fig.appendChild(img);
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.preload = 'none';
+      v.poster = li.dataset.poster;
+      v.src = li.dataset.video;
+      fig.appendChild(v);
       card.appendChild(fig);
       return fig;
     });
@@ -348,6 +352,21 @@
       return s;
     });
 
+    const vids = figs.map((f) => f.firstChild);
+    const soundBtn = $('.stage-sound');
+    let active = false, sound = false;
+    // une seule vidéo joue à la fois, et seulement quand la galerie est à l'écran
+    const sync = () => vids.forEach((v, k) => {
+      if (k === cur && active) { v.muted = !sound; const pr = v.play(); if (pr) pr.catch(() => {}); }
+      else v.pause();
+    });
+    soundBtn.addEventListener('click', () => {
+      sound = !sound;
+      soundBtn.setAttribute('aria-pressed', String(sound));
+      soundBtn.textContent = sound ? 'Couper le son' : 'Activer le son';
+      sync();
+    });
+
     let cur = -1, z = 1, token = 0;
     const set = (i, dirn) => {
       if (i === cur) return;
@@ -357,6 +376,8 @@
       titles.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.classList.toggle('is-prev', k < i); });
       meta.textContent = items[i].dataset.meta;
       curEl.textContent = pad(i + 1);
+      sync();
+      if (vids[i + 1]) vids[i + 1].preload = 'metadata';
       ghost.textContent = (items[i].dataset.title + '   ').repeat(4);
 
       const f = figs[i];
@@ -374,10 +395,11 @@
     ScrollTrigger.create({
       trigger: inner,
       start: 'top top',
-      end: () => '+=' + innerHeight * n * 0.85,
+      end: () => '+=' + innerHeight * n * 0.6,
       pin: true,
       scrub: true,
       anticipatePin: 1,
+      onToggle: (self) => { active = self.isActive; sync(); },
       onUpdate: (self) => {
         const p = self.progress;
         set(Math.min(n - 1, Math.floor(p * n)), self.direction);

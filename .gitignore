@@ -1,3 +1,4 @@
 .DS_Store
-*.mp4
+/kling_*.mp4
 .playwright-mcp/
+assets/video/_non-utilisees/
