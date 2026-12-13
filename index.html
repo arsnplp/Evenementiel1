@@ -20,10 +20,25 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=6">
+<script>try{if(!sessionStorage.getItem('riliz-son')&&(window.AudioContext||window.webkitAudioContext)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('gate-on')}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
+
+<!-- ============ PORTE D'ENTRÉE : demande l'accord pour le son ============ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <div class="gate-in">
+    <img class="gate-logo" src="assets/logo/logo.png" alt="RILIZ" width="450" height="334">
+    <p class="mono gate-k">[ Showcases rap / Open mics / DJ sets ]</p>
+    <h2 class="gate-t" id="gate-t">Ça se vit avec le son.</h2>
+    <p class="gate-p">Une ambiance de salle monte à mesure que tu descends. Tu peux la couper à tout moment en haut de la page.</p>
+    <div class="gate-btns">
+      <button class="btn btn--acid" type="button" data-son="on">Entrer avec le son</button>
+      <button class="btn" type="button" data-son="off">Entrer sans le son</button>
+    </div>
+  </div>
+</div>
 
 <header class="site-head" id="head">
   <a class="logo" href="#top" aria-label="RILIZ, retour en haut"><img src="assets/logo/logo.png" alt="RILIZ" width="73" height="54"></a>
@@ -34,8 +49,11 @@
     <a href="#galerie">Galerie</a>
     <a href="espace-pro/">Espace Pro</a>
   </nav>
-  <a class="btn btn--acid btn--sm head-cta" href="#inscription">Je m'inscris <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="head-right">
+    <button class="snd" type="button" aria-label="Son coupé" hidden><span class="snd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-txt">Son coupé</span></button>
+    <a class="btn btn--acid btn--sm head-cta" href="#inscription">Je m'inscris <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
 </header>
 
 <div class="menu" id="menu" hidden>
@@ -56,12 +74,12 @@
   <canvas class="hero-canvas" aria-hidden="true"></canvas>
   <div class="hero-shade" aria-hidden="true"></div>
 
+  <!-- le nom, au centre de l'écran tant que le personnage monte l'escalier -->
+  <div class="hero-brand" aria-hidden="true"><span>RILIZ</span></div>
+
   <div class="hero-intro">
     <p class="mono hero-kicker">[ Showcases rap / Open mics / DJ sets ]</p>
-    <h1 class="hero-title">
-      <span class="mask"><span>Monte</span></span>
-      <span class="mask"><span>le son</span></span>
-    </h1>
+    <h1 class="hero-title"><span class="sr-only">RILIZ. </span><span class="mask"><span>Monte le son</span></span></h1>
   </div>
 
   <div class="hero-end">
@@ -75,7 +93,7 @@
     <span class="hud-bar"><i></i></span>
     <span class="hud-frame">001 / 169</span>
   </div>
-  <p class="hero-cue mono"><span>Scrolle pour entrer</span><i aria-hidden="true"></i></p>
+  <p class="hero-cue mono"><span>Scrolle pour entrer</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></i></p>
 </section>
 
 <!-- ============ MARQUEE ============ -->
@@ -162,29 +180,30 @@
   <div class="wrap">
     <div class="roster-head mono">
       <h2>Les artistes</h2>
-      <p><span class="on-hover">Survole un nom</span><span class="on-touch">Touche un nom</span></p>
+      <p class="roster-hint"><span class="on-hover">Survole un nom</span><span class="on-touch">Touche un nom</span></p>
     </div>
 
     <div class="roster-grid">
+      <!-- Pour chaque artiste : sa photo va dans les deux <img> (liste + panneau), son morceau dans data-track (ex. data-track="assets/audio/kayro.mp3"). Tant que data-track est vide, le clic ne lance rien. -->
       <ul class="roster-list">
-        <li><button class="roster-row" type="button" data-i="0">
-          <span class="mono r-num">01</span><span class="r-name">Kayro</span><span class="mono r-role">Rap</span>
+        <li><button class="roster-row" type="button" data-i="0" data-track="">
+          <span class="mono r-num">01</span><span class="r-name">Kayro</span><span class="mono r-role"><span class="r-kind">Rap</span><span class="r-play" aria-hidden="true"><span class="snd-bars"><i></i><i></i><i></i><i></i></span><b>Écouter</b></span></span>
           <span class="r-thumb"><img src="assets/img/live.webp" alt="" loading="lazy"></span>
         </button></li>
-        <li><button class="roster-row" type="button" data-i="1">
-          <span class="mono r-num">02</span><span class="r-name">DJ Morse</span><span class="mono r-role">Platines</span>
+        <li><button class="roster-row" type="button" data-i="1" data-track="">
+          <span class="mono r-num">02</span><span class="r-name">DJ Morse</span><span class="mono r-role"><span class="r-kind">Platines</span><span class="r-play" aria-hidden="true"><span class="snd-bars"><i></i><i></i><i></i><i></i></span><b>Écouter</b></span></span>
           <span class="r-thumb"><img src="assets/img/tilt.webp" alt="" loading="lazy"></span>
         </button></li>
-        <li><button class="roster-row" type="button" data-i="2">
-          <span class="mono r-num">03</span><span class="r-name">Obskur</span><span class="mono r-role">Rap</span>
+        <li><button class="roster-row" type="button" data-i="2" data-track="">
+          <span class="mono r-num">03</span><span class="r-name">Obskur</span><span class="mono r-role"><span class="r-kind">Rap</span><span class="r-play" aria-hidden="true"><span class="snd-bars"><i></i><i></i><i></i><i></i></span><b>Écouter</b></span></span>
           <span class="r-thumb"><img src="assets/img/street.webp" alt="" loading="lazy"></span>
         </button></li>
-        <li><button class="roster-row" type="button" data-i="3">
-          <span class="mono r-num">04</span><span class="r-name">Samo 33T</span><span class="mono r-role">Beatmaker</span>
+        <li><button class="roster-row" type="button" data-i="3" data-track="">
+          <span class="mono r-num">04</span><span class="r-name">Samo 33T</span><span class="mono r-role"><span class="r-kind">Beatmaker</span><span class="r-play" aria-hidden="true"><span class="snd-bars"><i></i><i></i><i></i><i></i></span><b>Écouter</b></span></span>
           <span class="r-thumb"><img src="assets/img/dj.webp" alt="" loading="lazy"></span>
         </button></li>
-        <li><button class="roster-row" type="button" data-i="4">
-          <span class="mono r-num">05</span><span class="r-name">Le Neuf</span><span class="mono r-role">Rap</span>
+        <li><button class="roster-row" type="button" data-i="4" data-track="">
+          <span class="mono r-num">05</span><span class="r-name">Le Neuf</span><span class="mono r-role"><span class="r-kind">Rap</span><span class="r-play" aria-hidden="true"><span class="snd-bars"><i></i><i></i><i></i><i></i></span><b>Écouter</b></span></span>
           <span class="r-thumb"><img src="assets/img/backstage.webp" alt="" loading="lazy"></span>
         </button></li>
       </ul>
@@ -211,7 +230,13 @@
         <h3 class="era-big">Le rap<br>en six<br>dates</h3>
         <p class="era-note">Avant de descendre dans la fosse, regarde d'où ça vient. Continue de scroller, ça défile tout seul.</p>
       </div>
-      <div class="era-cover"><img src="assets/img/collage.webp" alt="" loading="lazy"></div>
+      <div class="era-fan" aria-hidden="true">
+        <div class="fan-card" data-depth="-1"><img src="assets/img/h-blockparty.webp" alt="" loading="lazy"></div>
+        <div class="fan-card" data-depth="0.4"><img src="assets/img/h-tv.webp" alt="" loading="lazy"></div>
+        <div class="fan-card" data-depth="1.2"><img src="assets/img/h-onair.webp" alt="" loading="lazy"></div>
+        <div class="fan-card" data-depth="-0.5"><img src="assets/img/h-cassette.webp" alt="" loading="lazy"></div>
+        <div class="fan-card" data-depth="0.8"><img src="assets/img/h-stream.webp" alt="" loading="lazy"></div>
+      </div>
     </article>
 
     <article class="era-panel" data-theme="mid">
@@ -302,7 +327,6 @@
     <div class="stage-ghost" aria-hidden="true"><span></span></div>
 
     <div class="stage-card" aria-hidden="true"></div>
-    <button class="stage-sound mono" type="button" aria-pressed="false">Activer le son</button>
 
     <div class="stage-info">
       <p class="mono stage-count"><span class="stage-cur">01</span> / 09</p>
@@ -311,18 +335,49 @@
     </div>
 
     <ol class="stage-index mono">
-      <li data-title="Au micro" data-meta="Extrait vidéo / 0:46" data-video="assets/video/v01.mp4" data-poster="assets/video/v01.jpg"><video controls playsinline preload="none" poster="assets/video/v01.jpg" src="assets/video/v01.mp4" aria-label="Un rappeur au micro sous les lumières rouges"></video><span>01</span> Au micro</li>
-      <li data-title="Plein air" data-meta="Extrait vidéo / 0:17" data-video="assets/video/v02.mp4" data-poster="assets/video/v02.jpg"><video controls playsinline preload="none" poster="assets/video/v02.jpg" src="assets/video/v02.mp4" aria-label="Un rappeur sur une scène en plein air, face à la foule"></video><span>02</span> Plein air</li>
-      <li data-title="Face au public" data-meta="Extrait vidéo / 0:22" data-video="assets/video/v03.mp4" data-poster="assets/video/v03.jpg"><video controls playsinline preload="none" poster="assets/video/v03.jpg" src="assets/video/v03.mp4" aria-label="Un artiste au micro, le public au pied de la scène"></video><span>03</span> Face au public</li>
-      <li data-title="Vu de la fosse" data-meta="Extrait vidéo / 0:43" data-video="assets/video/v05.mp4" data-poster="assets/video/v05.jpg"><video controls playsinline preload="none" poster="assets/video/v05.jpg" src="assets/video/v05.mp4" aria-label="La scène filmée depuis le public"></video><span>04</span> Vu de la fosse</li>
-      <li data-title="Dans la foule" data-meta="Extrait vidéo / 0:12" data-video="assets/video/v06.mp4" data-poster="assets/video/v06.jpg"><video controls playsinline preload="none" poster="assets/video/v06.jpg" src="assets/video/v06.mp4" aria-label="Des artistes au milieu du public"></video><span>05</span> Dans la foule</li>
-      <li data-title="Nuit violette" data-meta="Extrait vidéo / 0:44" data-video="assets/video/v07.mp4" data-poster="assets/video/v07.jpg"><video controls playsinline preload="none" poster="assets/video/v07.jpg" src="assets/video/v07.mp4" aria-label="Un artiste sur scène sous des lumières violettes"></video><span>06</span> Nuit violette</li>
-      <li data-title="Scène hip-hop" data-meta="Extrait vidéo / 0:15" data-video="assets/video/v08.mp4" data-poster="assets/video/v08.jpg"><video controls playsinline preload="none" poster="assets/video/v08.jpg" src="assets/video/v08.mp4" aria-label="Deux rappeurs sur scène devant le public"></video><span>07</span> Scène hip-hop</li>
-      <li data-title="Tous sur scène" data-meta="Extrait vidéo / 0:07" data-video="assets/video/v10.mp4" data-poster="assets/video/v10.jpg"><video controls playsinline preload="none" poster="assets/video/v10.jpg" src="assets/video/v10.mp4" aria-label="Un collectif réuni sur scène devant la foule"></video><span>08</span> Tous sur scène</li>
-      <li data-title="Le final" data-meta="Extrait vidéo / 0:10" data-video="assets/video/v11.mp4" data-poster="assets/video/v11.jpg"><video controls playsinline preload="none" poster="assets/video/v11.jpg" src="assets/video/v11.mp4" aria-label="La scène pleine pour le dernier morceau"></video><span>09</span> Le final</li>
+      <li data-title="Au micro" data-meta="Extrait vidéo / 0:46" data-video="assets/video/v01.mp4" data-poster="assets/video/v01.jpg"><video controls muted playsinline preload="none" poster="assets/video/v01.jpg" src="assets/video/v01.mp4" aria-label="Un rappeur au micro sous les lumières rouges"></video><span>01</span> Au micro</li>
+      <li data-title="Plein air" data-meta="Extrait vidéo / 0:17" data-video="assets/video/v02.mp4" data-poster="assets/video/v02.jpg"><video controls muted playsinline preload="none" poster="assets/video/v02.jpg" src="assets/video/v02.mp4" aria-label="Un rappeur sur une scène en plein air, face à la foule"></video><span>02</span> Plein air</li>
+      <li data-title="Face au public" data-meta="Extrait vidéo / 0:22" data-video="assets/video/v03.mp4" data-poster="assets/video/v03.jpg"><video controls muted playsinline preload="none" poster="assets/video/v03.jpg" src="assets/video/v03.mp4" aria-label="Un artiste au micro, le public au pied de la scène"></video><span>03</span> Face au public</li>
+      <li data-title="Vu de la fosse" data-meta="Extrait vidéo / 0:43" data-video="assets/video/v05.mp4" data-poster="assets/video/v05.jpg"><video controls muted playsinline preload="none" poster="assets/video/v05.jpg" src="assets/video/v05.mp4" aria-label="La scène filmée depuis le public"></video><span>04</span> Vu de la fosse</li>
+      <li data-title="Dans la foule" data-meta="Extrait vidéo / 0:12" data-video="assets/video/v06.mp4" data-poster="assets/video/v06.jpg"><video controls muted playsinline preload="none" poster="assets/video/v06.jpg" src="assets/video/v06.mp4" aria-label="Des artistes au milieu du public"></video><span>05</span> Dans la foule</li>
+      <li data-title="Nuit violette" data-meta="Extrait vidéo / 0:44" data-video="assets/video/v07.mp4" data-poster="assets/video/v07.jpg"><video controls muted playsinline preload="none" poster="assets/video/v07.jpg" src="assets/video/v07.mp4" aria-label="Un artiste sur scène sous des lumières violettes"></video><span>06</span> Nuit violette</li>
+      <li data-title="Scène hip-hop" data-meta="Extrait vidéo / 0:15" data-video="assets/video/v08.mp4" data-poster="assets/video/v08.jpg"><video controls muted playsinline preload="none" poster="assets/video/v08.jpg" src="assets/video/v08.mp4" aria-label="Deux rappeurs sur scène devant le public"></video><span>07</span> Scène hip-hop</li>
+      <li data-title="Tous sur scène" data-meta="Extrait vidéo / 0:07" data-video="assets/video/v10.mp4" data-poster="assets/video/v10.jpg"><video controls muted playsinline preload="none" poster="assets/video/v10.jpg" src="assets/video/v10.mp4" aria-label="Un collectif réuni sur scène devant la foule"></video><span>08</span> Tous sur scène</li>
+      <li data-title="Le final" data-meta="Extrait vidéo / 0:10" data-video="assets/video/v11.mp4" data-poster="assets/video/v11.jpg"><video controls muted playsinline preload="none" poster="assets/video/v11.jpg" src="assets/video/v11.mp4" aria-label="La scène pleine pour le dernier morceau"></video><span>09</span> Le final</li>
     </ol>
 
     <div class="stage-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- ============ NOTRE HISTOIRE (storytelling) ============
+     TEXTE PROVISOIRE : titres et paragraphes à remplacer par le contenu du client. -->
+<section class="story sec sec--light" id="notre-histoire" aria-labelledby="story-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 reveal" id="story-h"><span class="mask"><span>Notre</span></span><span class="mask"><span>histoire</span></span></h2>
+      <p class="sec-lede">Avant les affiches et les listes complètes, il y a eu une idée simple. Voilà comment RILIZ a commencé.</p>
+    </div>
+
+    <figure class="story-img"><img src="assets/visuels/prepa-3.jpg" alt="Des artistes sur la scène vide avant l'ouverture des portes" loading="lazy" width="941" height="1672"></figure>
+
+    <ol class="story-chapters">
+      <li class="story-ch">
+        <p class="mono story-tag">Chapitre 01</p>
+        <h3 class="h3">Le déclic</h3>
+        <p>Au départ, on est une bande qui aime le rap et qui ne trouve pas la soirée qu'elle cherche. Alors on décide de la monter nous-mêmes : une salle, une sono, un micro ouvert.</p>
+      </li>
+      <li class="story-ch">
+        <p class="mono story-tag">Chapitre 02</p>
+        <h3 class="h3">Les premières scènes</h3>
+        <p>Les premières soirées se montent avec les moyens du bord. On installe, on branche, on apprend sur le tas. Le public revient, les artistes aussi, et le bouche-à-oreille fait le reste.</p>
+      </li>
+      <li class="story-ch">
+        <p class="mono story-tag">Chapitre 03</p>
+        <h3 class="h3">Aujourd'hui</h3>
+        <p>RILIZ réunit rappeurs, DJ et public autour de showcases, d'open mics et de DJ sets. Les salles ont grandi, pas l'idée de départ : donner une scène à ceux qui ont quelque chose à dire.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -378,6 +433,18 @@
   </div>
 </section>
 
+<!-- ============ RENVOI VERS L'ESPACE PRO ============ -->
+<section class="pro-cta" aria-labelledby="pro-cta-h">
+  <div class="wrap pro-cta-in">
+    <div class="pro-cta-copy">
+      <p class="mono pro-cta-tag">[ Espace pro ]</p>
+      <h2 class="pro-cta-h" id="pro-cta-h">Vous organisez un événement ?</h2>
+      <p>Salles, marques, festivals, entreprises : nous programmons des artistes et organisons vos soirées, vos showcases et vos séminaires.</p>
+    </div>
+    <a class="btn btn--acid" href="espace-pro/">Découvrir l'Espace Pro <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot">
@@ -399,6 +466,6 @@
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="js/main.js?v=4" defer></script>
+<script src="js/main.js?v=11" defer></script>
 </body>
 </html>
